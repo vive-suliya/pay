@@ -1,0 +1,29 @@
+{
+  "name": "@fittingmate/notion-client",
+  "version": "1.0.0",
+  "description": "Notion API client for FittingMate issue management",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "setup": "tsx src/setup-workspace.ts"
+  },
+  "keywords": [
+    "notion",
+    "api",
+    "client"
+  ],
+  "author": "FittingMate Team",
+  "license": "MIT",
+  "dependencies": {
+    "@notionhq/client": "^2.2.15",
+    "@fittingmate/shared-types": "workspace:*",
+    "dotenv": "^16.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}

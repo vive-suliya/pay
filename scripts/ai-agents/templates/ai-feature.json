@@ -1,0 +1,43 @@
+{
+  "name": "AI 기능 개발",
+  "description": "AI 모델을 활용하는 기능을 개발하는 워크플로우",
+  "tasks": [
+    {
+      "agent": "PM",
+      "subject": "{기능명} AI 기능 요구사항 정의",
+      "description": "AI 기능의 요구사항과 성능 목표를 정의합니다.\n\n작업 내용:\n- 기능 목적 및 배경\n- 입력/출력 명세\n- 성능 목표 (정확도, 응답시간 등)\n- 데이터 요구사항\n- 제약사항 및 윤리적 고려사항",
+      "category": "요구사항"
+    },
+    {
+      "agent": "AI",
+      "subject": "{기능명} AI 모델 개발",
+      "description": "AI 모델을 개발하고 학습합니다.\n\n작업 내용:\n- 모델 아키텍처 선정\n- 데이터 전처리\n- 모델 학습 및 튜닝\n- 성능 평가 및 검증\n- 모델 최적화",
+      "category": "모델개발"
+    },
+    {
+      "agent": "Designer",
+      "subject": "{기능명} AI 결과 UI 설계",
+      "description": "AI 결과를 사용자에게 표시하는 UI를 설계합니다.\n\n작업 내용:\n- AI 결과 표시 방식 설계\n- 로딩 상태 UI\n- 오류 처리 UI\n- 사용자 피드백 수집 UI\n- 신뢰도 표시 방식",
+      "category": "와이어프레임"
+    },
+    {
+      "agent": "Backend",
+      "subject": "{기능명} AI 서비스 프록시 개발",
+      "description": "AI 서비스를 중계하는 프록시 API를 개발합니다.\n\n작업 내용:\n- AI 서비스 연동 API\n- 요청/응답 변환\n- 캐싱 전략\n- Rate limiting\n- 로깅 및 모니터링",
+      "category": "API"
+    },
+    {
+      "agent": "Frontend",
+      "subject": "{기능명} AI 기능 UI 통합",
+      "description": "AI 기능을 프론트엔드에 통합합니다.\n\n작업 내용:\n- AI API 연동\n- 로딩/오류 상태 처리\n- 결과 시각화\n- 사용자 피드백 수집\n- 성능 최적화",
+      "category": "컴포넌트"
+    }
+  ],
+  "defaultDependencies": {
+    "PM": [],
+    "AI": ["PM"],
+    "Designer": ["PM"],
+    "Backend": ["AI"],
+    "Frontend": ["Designer", "Backend"]
+  }
+}

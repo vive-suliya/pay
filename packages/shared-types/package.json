@@ -1,0 +1,20 @@
+{
+  "name": "@fittingmate/shared-types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types for FittingMate",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "types",
+    "typescript"
+  ],
+  "author": "FittingMate Team",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}
