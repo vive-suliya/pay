@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+python-multipart
+torch>=2.0.0
+torchvision
+opencv-python
+pillow
+diffusers
+transformers
+accelerate

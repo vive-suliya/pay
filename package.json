@@ -1,30 +1,28 @@
 {
   "name": "fittingmate",
   "version": "1.0.0",
-  "description": "FittingMate - AI Team Orchestration System for Fashion Expert Matching Platform",
+  "description": "FittingMate - Fashn.ai Virtual Try-On Platform",
   "private": true,
   "scripts": {
-    "ai-team": "tsx scripts/ai-agents/cli.ts",
-    "setup-notion": "tsx packages/notion-client/src/setup-workspace.ts",
     "dev:frontend": "pnpm --filter frontend dev",
-    "dev:backend": "pnpm --filter backend dev",
+    "dev:backend": "pnpm --filter backend start:dev",
     "dev:ai": "pnpm --filter ai-service dev",
+    "dev": "npx npm-run-all --parallel dev:*",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "lint": "pnpm -r lint"
   },
   "keywords": [
-    "ai-agents",
-    "notion",
-    "orchestration",
+    "fashn.ai",
+    "virtual-fitting",
     "fashion",
-    "virtual-fitting"
+    "react",
+    "nestjs"
   ],
   "author": "FittingMate Team",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^20.11.5",
-    "tsx": "^4.7.0",
     "typescript": "^5.3.3"
   },
   "engines": {

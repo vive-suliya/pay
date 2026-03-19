@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                String            @id @default(uuid())
+  email             String            @unique
+  passwordHash      String
+  userType          String            // 'customer', 'expert', 'admin'
+  name              String
+  phone             String?
+  profileImageUrl   String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  expertProfile     ExpertProfile?
+  customerProfile   CustomerProfile?
+  sentMessages      ChatMessage[]
+  consultationsAsCustomer Consultation[] @relation("CustomerConsultations")
+  consultationsAsExpert   Consultation[] @relation("ExpertConsultations")
+  paymentsAsCustomer     Payment[]      @relation("CustomerPayments")
+  paymentsAsExpert       Payment[]      @relation("ExpertPayments")
+  reviewsGiven           Review[]       @relation("CustomerReviews")
+  reviewsReceived        Review[]       @relation("ExpertReviews")
+}
+
+model ExpertProfile {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id])
+  bio               String?
+  specialties       String[]
+  yearsExperience   Int
+  rating            Float    @default(0.0)
+  reviewCount       Int      @default(0)
+  hourlyRate        Int
+  portfolioImages   String[]
+  isVerified        Boolean  @default(false)
+  status            String   @default("active")
+  createdAt         DateTime @default(now())
+}
+
+model CustomerProfile {
+  id                String   @id @default(uuid())
+  userId            String   @unique
+  user              User     @relation(fields: [userId], references: [id])
+  gender            String?
+  birthYear         Int?
+  height            Int?
+  weight            Int?
+  bodyType          String?
+  stylePreferences  String[]
+  bodyImageUrl      String?
+  createdAt         DateTime @default(now())
+}
+
+model Consultation {
+  id                String   @id @default(uuid())
+  customerId        String
+  expertId          String
+  customer          User     @relation("CustomerConsultations", fields: [customerId], references: [id])
+  expert            User     @relation("ExpertConsultations", fields: [expertId], references: [id])
+  status            String   @default("pending")
+  consultationType  String
+  scheduledAt       DateTime?
+  durationMinutes   Int      @default(60)
+  price             Int
+  platformFee       Int
+  message           String?
+  createdAt         DateTime @default(now())
+
+  virtualFittings   VirtualFitting[]
+  payments          Payment[]
+  reviews           Review[]
+  chatMessages      ChatMessage[]
+}
+
+model VirtualFitting {
+  id                String   @id @default(uuid())
+  userId            String
+  consultationId    String
+  consultation      Consultation @relation(fields: [consultationId], references: [id])
+  userImageUrl      String
+  garmentImageUrl   String
+  resultImageUrl    String
+  garmentType       String?
+  processingTime    Float?
+  modelVersion      String?
+  metadata          Json?
+  createdAt         DateTime @default(now())
+}
+
+model Payment {
+  id                String   @id @default(uuid())
+  consultationId    String
+  consultation      Consultation @relation(fields: [consultationId], references: [id])
+  customerId        String
+  expertId          String
+  customer          User     @relation("CustomerPayments", fields: [customerId], references: [id])
+  expert            User     @relation("ExpertPayments", fields: [expertId], references: [id])
+  amount            Int
+  platformFee       Int
+  paymentMethod     String?
+  paymentStatus     String   @default("pending")
+  transactionId     String?
+  paidAt            DateTime?
+  createdAt         DateTime @default(now())
+}
+
+model Review {
+  id                String   @id @default(uuid())
+  consultationId    String
+  consultation      Consultation @relation(fields: [consultationId], references: [id])
+  customerId        String
+  expertId          String
+  customer          User     @relation("CustomerReviews", fields: [customerId], references: [id])
+  expert            User     @relation("ExpertReviews", fields: [expertId], references: [id])
+  rating            Int
+  comment           String?
+  images            String[]
+  createdAt         DateTime @default(now())
+}
+
+model ChatMessage {
+  id                String   @id @default(uuid())
+  consultationId    String
+  consultation      Consultation @relation(fields: [consultationId], references: [id])
+  senderId          String
+  sender            User     @relation(fields: [senderId], references: [id])
+  message           String
+  messageType       String   @default("text")
+  attachments       Json?
+  isRead            Boolean  @default(false)
+  createdAt         DateTime @default(now())
+}
